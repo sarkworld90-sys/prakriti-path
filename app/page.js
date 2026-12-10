@@ -6,6 +6,7 @@ import { SocialLinks, FounderSection, Gallery, ContactSection, WhatsAppFloat, Ka
 import * as hiContent from "@/data/content";
 import * as enContent from "@/data/content.en";
 import { ui } from "@/data/ui";
+import { products, shopText, WHATSAPP } from "@/data/products";
 import "./promo.css";
 
 // भाषा: visitor ने 🌐 बटन से जो चुनी (cookie "pp_lang")। English का अपना सही अनुवाद है;
@@ -28,7 +29,7 @@ export default async function Home() {
   const site = { ...hiContent.site, ...(en ? enContent.site : {}) };
   const { navLinks, selfKnowledge, pillars, journeyWeeks, circles, programs } = C;
   // पुस्तकों के कवर और खरीदने के लिंक हमेशा content.js से; English में केवल नाम बदलते हैं
-  const books = hiContent.books.map((b, i) => (en && enContent.books[i] ? { ...b, ...enContent.books[i] } : b));
+  const shop = shopText[en ? "en" : "hi"];
 
   return (
     <>
@@ -222,58 +223,68 @@ export default async function Home() {
         {/* ===== Section 7: पुस्तकें और कार्यक्रम ===== */}
         <section className="section books-wrap" id="pustakein">
           <div className="container">
-            <span className="eyebrow">{t.booksEyebrow}</span>
-            <h2 className="section-title">{t.booksTitle}</h2>
-            <div className="two-col">
-              <div>
-                <h3 className="col-title">{t.colBooks}</h3>
-                <div className="book-row">
-                  {books.map((b) => {
-                    const cover = b.image ? (
-                      <img src={b.image} alt={`${b.title} — ${b.subtitle}`} className="book book-img" />
-                    ) : (
-                      <div className="book">
-                        <div>
-                          <div className="t serif notranslate" translate="no">
-                            {b.title}
-                          </div>
-                          <div className="s">{b.subtitle}</div>
+            <span className="eyebrow">{shop.eyebrow}</span>
+            <h2 className="section-title">{shop.title}</h2>
+            <p className="section-lead">{shop.lead}</p>
+            <div className="pp-shop">
+              {products.map((p) => {
+                const d = en ? p.en : p.hi;
+                return (
+                  <article className={`pp-prod${p.soon ? " pp-prod-soon" : ""}`} key={p.key}>
+                    <div className="pp-prod-img">
+                      {p.image ? (
+                        <img src={p.image} alt={d.title} loading="lazy" />
+                      ) : (
+                        <div className="pp-prod-ph">
+                          <span className="serif notranslate" translate="no">
+                            प्रकृति पथ
+                          </span>
+                          <small>{d.title.split("—")[1]?.trim()}</small>
                         </div>
-                        <div className="a">{site.founder}</div>
-                      </div>
-                    );
-                    return (
-                      <div key={b.subtitle} className="book-link">
-                        {b.link ? (
-                          <a href={b.link} target="_blank" rel="noopener noreferrer">
-                            {cover}
+                      )}
+                    </div>
+                    <div className="pp-prod-body">
+                      <span className="pp-prod-type">{d.type}</span>
+                      <h3>{d.title}</h3>
+                      <p className="pp-prod-sub">{d.sub}</p>
+                      <p className="pp-prod-text">{d.text}</p>
+                      {p.price && (
+                        <p className="pp-prod-price">
+                          {shop.mrp} {p.price}
+                        </p>
+                      )}
+                      <div className="pp-prod-buy">
+                        {p.soon && <span className="pp-prod-soontag">{shop.soon}</span>}
+                        {p.buy.map((l) => (
+                          <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" className="pp-buy">
+                            {shop.buyOn(l.label)} →
                           </a>
-                        ) : (
-                          cover
-                        )}
-                        {b.buy?.length > 0 && (
-                          <div className="book-buy">
-                            {b.buy.map((l) => (
-                              <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer">
-                                {en ? `Buy on ${l.label}` : `${l.label} ${t.buyOn}`}
-                              </a>
-                            ))}
-                          </div>
+                        ))}
+                        {p.whatsapp && (
+                          <a
+                            href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(shop.waMsg(d.title))}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="pp-buy pp-buy-wa"
+                          >
+                            {shop.whatsapp} →
+                          </a>
                         )}
                       </div>
-                    );
-                  })}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+
+            <h3 className="col-title pp-prog-title">{shop.programs}</h3>
+            <div className="pp-prog">
+              {programs.map((p) => (
+                <div className="program" key={p.title}>
+                  <h4>{p.title}</h4>
+                  <p>{p.text}</p>
                 </div>
-              </div>
-              <div>
-                <h3 className="col-title">{t.colPrograms}</h3>
-                {programs.map((p) => (
-                  <div className="program" key={p.title}>
-                    <h4>{p.title}</h4>
-                    <p>{p.text}</p>
-                  </div>
-                ))}
-              </div>
+              ))}
             </div>
           </div>
         </section>
