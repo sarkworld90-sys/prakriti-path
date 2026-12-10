@@ -415,3 +415,10 @@
 .dr-pre-hint { margin-top: 14px; font-size: .98rem; }
 .dr-pre-hint a { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 860px) { .dr-pre-grid { grid-template-columns: 1fr; } }
+
+/* ── आपके दृष्टा ── */
+.dr-founder { display: grid; grid-template-columns: 340px 1fr; gap: 48px; align-items: center; }
+.dr-founder-img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top; border-radius: 24px;
+  border: 6px solid #fff; box-shadow: 0 28px 56px -28px rgba(31,61,43,.55); }
+.dr-founder-role { margin: 6px 0 14px; font-weight: 600; color: #b5582e; }
+@media (max-width: 860px) { .dr-founder { grid-template-columns: 1fr; gap: 24px; } .dr-founder-img { max-width: 300px; } }
