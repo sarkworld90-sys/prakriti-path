@@ -303,6 +303,26 @@ export default function DrishtaPage() {
         </div>
       </section>
 
+      {/* ── आपके दृष्टा ── */}
+      <section className="md-sec md-sec-tint">
+        <div className="md-wrap dr-founder">
+          <img src="/images/drishta-founder.webp" alt="अमरेश कुमार रुद्र — प्रकृति पथ दृष्टा" className="dr-founder-img" loading="lazy" />
+          <div>
+            <p className="md-eyebrow">आपके दृष्टा</p>
+            <h2 className="md-h2 serif notranslate" translate="no">
+              अमरेश कुमार रुद्र
+            </h2>
+            <p className="dr-founder-role">उद्यमी · लेखक · सामाजिक चिंतक · संस्थापक, प्रकृति पथ</p>
+            <p className="md-prose">
+              जैसे हर व्यक्ति की अपनी प्रकृति होती है, वैसे ही हर संस्था की भी। दृष्टा के रूप में हमारा काम है आपकी संस्था को
+              बाहर से, बिना पक्षपात के देखना — लोगों, व्यवस्था और संसाधनों को समझना — और फिर ऐसी दिशा सुझाना जो आपकी संस्था
+              की प्रकृति के अनुकूल हो।
+            </p>
+            <p className="dr-motto serif">“{drishta.motto}”</p>
+          </div>
+        </div>
+      </section>
+
       {/* ── Inquiry ── */}
       <section className="md-sec" id="inquiry">
         <div className="md-wrap md-two md-two-top">
