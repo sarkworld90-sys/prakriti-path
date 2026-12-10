@@ -1464,3 +1464,13 @@
     order: -1;
   }
 }
+
+/* बातचीत की फोटो */
+.md-photo-band { margin: 40px 0 0; border-radius: 22px; overflow: hidden; position: relative; box-shadow: 0 24px 50px -28px rgba(31,61,43,.55); }
+.md-photo-band img { display: block; width: 100%; aspect-ratio: 16 / 8; object-fit: cover; }
+.md-photo-band figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 28px 20px;
+  background: linear-gradient(transparent, rgba(10,20,14,.82)); color: #fff; font-size: 17px; line-height: 1.5; }
+@media (max-width: 640px) {
+  .md-photo-band img { aspect-ratio: 4 / 3; }
+  .md-photo-band figcaption { position: static; background: var(--md-ink, #1f3d2f); font-size: 15px; padding: 14px 16px; }
+}

@@ -129,6 +129,10 @@ export default function MargdarshanPage() {
               </div>
             ))}
           </div>
+          <figure className="md-photo-band">
+            <img src="/images/baatcheet.webp" alt="अमरेश कुमार रुद्र एक बातचीत के दौरान" loading="lazy" />
+            <figcaption>हर बातचीत शांति से, बिना जल्दबाज़ी और बिना किसी निर्णय के — ताकि आप खुलकर अपनी बात कह सकें।</figcaption>
+          </figure>
         </div>
       </section>
 
